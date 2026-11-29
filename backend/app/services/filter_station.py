@@ -39,3 +39,35 @@ class FilterStationService(BaseModuleService):
                 if not store.exists_confirmed("honey_extract", eid):
                     return False, f"关联采收批次 {eid} 未确认，请先确认采收批次后再过滤"
         return True, ""
+
+    def list_sources(self) -> dict[str, Any]:
+        """过滤可领来源：未撤回的采收批次及其确认状态、已关联的过滤单。
+
+        过滤工段据此核对实际可办的采收批次；已确认且未被领取的标记为可领，
+        未确认的属于等料，已填参数的过滤记录保留等待。
+        """
+        linked: dict[str, list[int]] = {}
+        for row in store.rows(self.MODULE):
+            if row.get("status") == "已撤回":
+                continue
+            key = str(row.get("关联采收批次") or "").strip()
+            if key:
+                linked.setdefault(key, []).append(int(row["id"]))
+
+        items = []
+        for row in store.rows("honey_extract"):
+            if row.get("status") == "已撤回":
+                continue
+            linked_ids = linked.get(str(row["id"]), [])
+            items.append({
+                "id": row["id"],
+                "采收日期": row.get("采收日期"),
+                "蜜脾数量": row.get("蜜脾数量"),
+                "含水率": row.get("含水率"),
+                "波美度": row.get("波美度"),
+                "负责人": row.get("负责人"),
+                "status": row.get("status"),
+                "linked_filters": linked_ids,
+                "claimable": row.get("status") == "已确认" and not linked_ids,
+            })
+        return {"entity": "采收批次", "link_field": "关联采收批次", "items": items}

@@ -19,13 +19,23 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    receipt: dict[str, Any] | None = None
 
 
 class EntryPayload(BaseModel):
     values: dict[str, Any] = Field(default_factory=dict)
     remark: str | None = None
+    # 登记意图编号：同一意图重试幂等，不会多生成一笔
+    intent_id: str | None = None
+    # 交接凭据：接班人凭它接手这笔登记的后续确认
+    handover_token: str | None = None
+    # 值班员：确认负责人判定的依据
+    operator: str | None = None
+    # 是否接班办理：True 且凭据匹配时确认权限移交给 operator
+    claim: bool = False
 
 
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    operator: str | None = None

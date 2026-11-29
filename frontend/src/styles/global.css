@@ -33,6 +33,20 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .link { border: none; background: none; color: var(--brand); cursor: pointer; padding: 0; }
 .page-foot { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
 .error-text { color: #b42318; }
+.operator-input { border: 1px solid var(--border); border-radius: 6px; padding: 2px 6px; font-size: 13px; width: 120px; }
+/* 登记意图核对与可领来源 */
+.intent-panel, .sources-panel { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 12px; }
+.panel-title { margin: 0 0 8px; font-size: 14px; }
+.intent-card { border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin-bottom: 8px; }
+.intent-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.intent-meta, .intent-note, .intent-token { margin: 4px 0; font-size: 12px; color: var(--muted); }
+.intent-note { color: #b42318; }
+.intent-token code { background: #f0f2f5; border-radius: 4px; padding: 1px 4px; font-size: 11px; }
+.intent-actions { display: flex; gap: 10px; margin-top: 4px; }
+.claim-form { display: flex; gap: 8px; margin-top: 6px; }
+.claim-form input { border: 1px solid var(--border); border-radius: 6px; padding: 6px 8px; font-size: 13px; }
+.tag { display: inline-block; border-radius: 4px; background: #e7f6ec; color: #16794c; font-size: 11px; padding: 1px 6px; margin-left: 6px; }
+.tag.warn { background: #fdf0e5; color: #b45309; }
 .modal-backdrop { position: fixed; inset: 0; background: rgb(15 23 42 / 35%); display: grid; place-items: center; padding: 20px; z-index: 20; }
 .modal { width: min(560px, 100%); max-height: 90vh; overflow: auto; background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 20px 50px rgb(15 23 42 / 20%); }
 .create-field { display: block; margin-bottom: 10px; }
